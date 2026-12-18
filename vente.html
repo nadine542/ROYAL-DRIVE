@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vente de véhicules | ROYAL DRIVE</title>
+  <meta name="description" content="Découvrez les véhicules d'occasion en vente chez ROYAL DRIVE : citadines, berlines, SUV et véhicules de luxe, contrôlés et garantis.">
+  <style>
+    :root {
+      --noir: #080808;
+      --noir-2: #151515;
+      --gris: #A5A5A5;
+      --blanc: #FFFFFF;
+      --or: #C9A45C;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--noir);
+      color: var(--blanc);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.2);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; }
+    .logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.95rem; color: var(--gris); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+    .menu-toggle {
+      display: none; background: none; border: none;
+      color: var(--or); font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* ---------- BOUTONS ---------- */
+    .btn {
+      display: inline-block; padding: 12px 24px;
+      border: 1px solid var(--or); background: var(--or); color: var(--noir);
+      font-weight: 600; letter-spacing: 1px; font-size: 0.85rem;
+      cursor: pointer; text-align: center;
+      transition: all var(--transition);
+    }
+    .btn:hover { background: transparent; color: var(--or); }
+    .btn-outline { background: transparent; color: var(--or); }
+    .btn-outline:hover { background: var(--or); color: var(--noir); }
+
+    /* ---------- HERO DE PAGE ---------- */
+    .page-hero {
+      padding: 150px 0 70px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(8,8,8,0.6) 0%, rgba(8,8,8,1) 100%),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+    .eyebrow {
+      color: var(--or); letter-spacing: 3px;
+      text-transform: uppercase; font-size: 0.8rem; margin-bottom: 10px;
+    }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 14px; }
+    .page-hero p { color: var(--gris); max-width: 600px; margin: 0 auto; }
+
+    /* ---------- FILTRES ---------- */
+    .filters {
+      position: sticky; top: 72px; z-index: 50;
+      background: var(--noir-2);
+      border-top: 1px solid rgba(201,164,92,0.2);
+      border-bottom: 1px solid rgba(201,164,92,0.2);
+      padding: 20px 0;
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 14px;
+    }
+    .filters label {
+      display: block; font-size: 0.7rem; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--gris); margin-bottom: 6px;
+    }
+    .filters input,
+    .filters select {
+      width: 100%; padding: 11px 12px;
+      background: var(--noir); color: var(--blanc);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.9rem; font-family: inherit;
+    }
+    .filters input:focus,
+    .filters select:focus { outline: none; border-color: var(--or); }
+    .filters select option { background: var(--noir); }
+
+    .category-tabs {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .tab {
+      padding: 8px 16px; font-size: 0.8rem; letter-spacing: 1px;
+      background: transparent; color: var(--gris);
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .tab:hover { color: var(--or); border-color: var(--or); }
+    .tab.active { background: var(--or); color: var(--noir); border-color: var(--or); }
+
+    /* ---------- LISTE ---------- */
+    .results { padding: 60px 0 100px; }
+    .results-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      margin-bottom: 30px; color: var(--gris); font-size: 0.9rem;
+    }
+    .results-bar strong { color: var(--or); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .car-card {
+      background: var(--noir-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition);
+      animation: fadeIn 0.5s ease both;
+    }
+    .car-card:hover { transform: translateY(-6px); border-color: var(--or); }
+    .car-img { position: relative; }
+    .car-img img { width: 100%; height: 220px; object-fit: cover; }
+    .etat {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+      background: var(--or); color: var(--noir);
+      padding: 4px 10px; font-weight: 600;
+    }
+    .car-info { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .car-info h3 { font-size: 1.2rem; margin-bottom: 4px; }
+    .car-cat { font-size: 0.75rem; color: var(--or); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+
+    .specs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px 14px; font-size: 0.85rem; color: var(--gris);
+      margin-bottom: 18px; padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .specs span strong { color: var(--blanc); font-weight: 500; }
+
+    .car-price {
+      color: var(--or); font-size: 1.25rem; font-weight: 700;
+      margin-bottom: 18px; margin-top: auto;
+    }
+    .car-actions { display: flex; gap: 10px; }
+    .car-actions .btn { flex: 1; padding: 10px 8px; font-size: 0.75rem; }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center;
+      padding: 60px 20px; color: var(--gris);
+      border: 1px dashed rgba(201,164,92,0.3);
+    }
+    .empty h3 { color: var(--or); margin-bottom: 10px; }
+    .empty button {
+      margin-top: 18px; background: none; border: none;
+      color: var(--or); text-decoration: underline; cursor: pointer;
+      font-family: inherit; font-size: 0.95rem;
+    }
+
+    /* ---------- CTA ---------- */
+    .cta-band {
+      background: var(--noir-2);
+      border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 70px 0; text-align: center;
+    }
+    .cta-band h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 12px; }
+    .cta-band p { color: var(--gris); margin-bottom: 28px; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #050505; border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px; margin-bottom: 36px;
+    }
+    .footer-grid h4 { color: var(--or); margin-bottom: 14px; letter-spacing: 1px; }
+    .footer-grid p, .footer-grid li {
+      color: var(--gris); font-size: 0.92rem; margin-bottom: 8px; list-style: none;
+    }
+    .footer-grid a:hover { color: var(--or); }
+    .footer-bottom {
+      text-align: center; color: var(--gris); font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px;
+    }
+
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      z-index: 99; transition: transform var(--transition);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .filters-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: center; gap: 0;
+        background: var(--noir); padding: 20px 0;
+        transform: translateY(-120%); transition: transform var(--transition);
+        border-bottom: 1px solid rgba(201,164,92,0.2);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links li { padding: 14px 0; width: 100%; text-align: center; }
+      .filters { position: static; }
+      .page-hero { padding: 120px 0 50px; }
+    }
+    @media (max-width: 480px) {
+      .filters-grid { grid-template-columns: 1fr; }
+      .car-actions { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav class="container navbar">
+      <a href="index.html" class="logo">ROYAL<span>DRIVE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="vente.html" class="active">Vente</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Vente de véhicules</p>
+      <h1>Nos véhicules à la vente</h1>
+      <p>Chaque véhicule est sélectionné et contrôlé. Recherchez, filtrez et contactez-nous directement sur WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- ==================== FILTRES ==================== -->
+  <section class="filters">
+    <div class="container">
+      <div class="filters-grid">
+        <div>
+          <label for="search">Recherche</label>
+          <input type="search" id="search" placeholder="Marque ou modèle (ex. Toyota)">
+        </div>
+        <div>
+          <label for="priceFilter">Prix</label>
+          <select id="priceFilter">
+            <option value="all">Tous les prix</option>
+            <option value="0-15000000">Moins de 15 M FCFA</option>
+            <option value="15000000-25000000">15 à 25 M FCFA</option>
+            <option value="25000000-35000000">25 à 35 M FCFA</option>
+            <option value="35000000-999999999">Plus de 35 M FCFA</option>
+          </select>
+        </div>
+        <div>
+          <label for="yearFilter">Année</label>
+          <select id="yearFilter">
+            <option value="all">Toutes les années</option>
+            <option value="2022">2022 et plus</option>
+            <option value="2020">2020 et plus</option>
+            <option value="2018">2018 et plus</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortFilter">Trier par</label>
+          <select id="sortFilter">
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="year-desc">Année (récente)</option>
+            <option value="year-asc">Année (ancienne)</option>
+          </select>
+        </div>
+        <div>
+          <label for="stateFilter">État</label>
+          <select id="stateFilter">
+            <option value="all">Tous les états</option>
+            <option value="Excellent">Excellent</option>
+            <option value="Très bon">Très bon</option>
+            <option value="Bon">Bon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab active" data-cat="all">Tous</button>
+        <button class="tab" data-cat="citadine">Économiques &amp; citadines</button>
+        <button class="tab" data-cat="berline">Berlines</button>
+        <button class="tab" data-cat="suv">SUV &amp; 4x4</button>
+        <button class="tab" data-cat="luxe">Véhicules de luxe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LISTE DES VÉHICULES ==================== -->
+  <section class="results">
+    <div class="container">
+      <div class="results-bar">
+        <p><strong id="count">0</strong> véhicule(s) trouvé(s)</p>
+        <p>Prix indicatifs, à confirmer par l'agence.</p>
+      </div>
+      <div class="cards-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Vous ne trouvez pas le véhicule idéal ?</h2>
+      <p>Décrivez-nous vos besoins sur WhatsApp, nous vous proposerons une sélection adaptée.</p>
+      <a href="https://wa.me/2290142085510?text=Bonjour%20ROYAL%20DRIVE%2C%20je%20cherche%20un%20v%C3%A9hicule%20%C3%A0%20l%27achat." class="btn" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ROYAL DRIVE</h4>
+          <p>Prestige, confort et excellence.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="vente.html">Vente</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Téléphone : +229 01 42 08 55 10</p>
+          <p>Adresse : Cotonou</p>
+          <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">+229 01 42 08 55 10</a></p>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ROYAL DRIVE. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2290142085510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">&#128172;</a>
+
+  <script>
+    /* ==========================================================
+       BASE DE DONNÉES DES VÉHICULES (intégrée au code)
+       Pour ajouter un véhicule, copiez un bloc et modifiez les valeurs.
+       categorie : "citadine" | "berline" | "suv" | "luxe"
+       etat      : "Excellent" | "Très bon" | "Bon"
+       ========================================================== */
+    const vehicules = [
+      {
+        id: 1, marque: "Mercedes-Benz", modele: "Classe C", annee: 2022,
+        prix: 32500000, km:35000, carburant: "Essence", transmission: "Automatique",
+        etat: "Excellent", categorie: "berline",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80",
+        alt: "Berline grise Mercedes-Benz"
+      },
+      {
+        id: 2, marque: "Toyota", modele: "RAV4", annee: 2021,
+        prix: 24800000, km: 48000, carburant: "Hybride", transmission: "Automatique",
+        etat: "Très bon", categorie: "suv",
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+        alt: "SUV Toyota RAV4 noir"
+      },
+      {
+        id: 3, marque: "Hyundai", modele: "Tucson", annee: 2020,
+        prix: 18500000, km: 62000, carburant: "Essence", transmission: "Manuelle",
+        etat: "Bon", categorie: "suv",
+        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80",
+        alt: "SUV Hyundai Tucson blanc"
+      },
+      {
+        id: 4, marque: "Audi", modele: "A6", annee: 2019,
+        prix: 29900000, km: 54000, carburant: "Essence", transmission: "Automatique",
+        etat: "Très bon", categorie: "luxe",
+        image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80",
+        alt: "Berline Audi A6 blanche"
+      },
+      {
+        id: 5, marque: "Kia", modele: "Picanto", annee: 2021,
+        prix: 7900000, km: 28000, carburant: "Essence", transmission: "Manuelle",
+        etat: "Excellent", categorie: "citadine",
+        image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80",
+        alt: "Citadine Kia Picanto"
+      },
+      {
+        id: 6, marque: "Volkswagen", modele: "Golf 8", annee: 2020,
+        prix: 14200000, km: 51000, carburant: "Diesel", transmission: "Automatique",
+        etat: "Très bon", categorie: "citadine",
+        image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80",
+        alt: "Compacte Volkswagen Golf"
+      },
+      {
+        id: 7, marque: "Lexus", modele: "RX 350", annee: 2023,
+        prix: 58000000, km: 12000, carburant: "Hybride", transmission: "Automatique",
+        etat: "Excellent", categorie: "luxe",
+        image: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80",
+        alt: "SUV de luxe noir Lexus"
+      },
+      {
+        id: 8, marque: "Peugeot", modele: "3008", annee: 2018,
+        prix: 13900000, km: 84000, carburant: "Diesel", transmission: "Manuelle",
+        etat: "Bon", categorie: "suv",
+        image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
+        alt: "SUV Peugeot 3008"
+      },
+      {
+        id: 9, marque: "BMW", modele: "Série 3", annee: 2022,
+        prix: 36800000, km: 22000, carburant: "Essence", transmission: "Automatique",
+        etat: "Excellent", categorie: "berline",
+        image: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=800&q=80",
+        alt: "Berline BMW Série 3"
+      }
+    ];
+
+    /* ==========================================================
+       OUTILS
+       ========================================================== */
+    const LIBELLES_CAT = {
+      citadine: "Économique & citadine",
+      berline: "Berline",
+      suv: "SUV & 4x4",
+      luxe: "Véhicule de luxe"
+    };
+
+    const formatPrix = (n) => n.toLocaleString("fr-FR") + " FCFA";
+    const formatKm = (n) => n.toLocaleString("fr-FR") + " km";
+
+    const lienWhatsApp = (texte) =>
+      "https://wa.me/229XXXXXXXX?text=" + encodeURIComponent(texte);
+
+    /* ==========================================================
+       ÉTAT DES FILTRES
+       ========================================================== */
+    const etat = {
+      recherche: "",
+      categorie: "all",
+      prix: "all",
+      annee: "all",
+      etat: "all",
+      tri: "price-asc"
+    };
+
+    /* ==========================================================
+       FILTRAGE ET TRI
+       ========================================================== */
+    function filtrer() {
+      const terme = etat.recherche.trim().toLowerCase();
+      const [prixMin, prixMax] = etat.prix === "all"
+        ? [0, Infinity]
+        : etat.prix.split("-").map(Number);
+      const anneeMin = etat.annee === "all" ? 0 : Number(etat.annee);
+
+      let resultat = vehicules.filter(v => {
+        const texte = (v.marque + " " + v.modele).toLowerCase();
+        return (
+          (terme === "" || texte.includes(terme)) &&
+          (etat.categorie === "all" || v.categorie === etat.categorie) &&
+          (v.prix >= prixMin && v.prix <= prixMax) &&
+          (v.annee >= anneeMin) &&
+          (etat.etat === "all" || v.etat === etat.etat)
+        );
+      });
+
+      const tris = {
+        "price-asc":  (a, b) => a.prix - b.prix,
+        "price-desc": (a, b) => b.prix - a.prix,
+        "year-desc":  (a, b) => b.annee - a.annee,
+        "year-asc":   (a, b) => a.annee - b.annee
+      };
+      return resultat.sort(tris[etat.tri]);
+    }
+
+    /* ==========================================================
+       AFFICHAGE DES CARTES
+       ========================================================== */
+    function carte(v) {
+      const titre = v.marque + " " + v.modele;
+      const messageAchat = `Bonjour ROYAL DRIVE, je suis intéressé(e) par la ${titre} ${v.annee} (${formatPrix(v.prix)}). Pouvez-vous me renseigner ?`;
+
+      return `
+        <article class="car-card">
+          <div class="car-img">
+            <img src="${v.image}" alt="${v.alt}" loading="lazy">
+            <span class="etat">${v.etat}</span>
+          </div>
+          <div class="car-info">
+            <h3>${titre}</h3>
+            <p class="car-cat">${LIBELLES_CAT[v.categorie]}</p>
+            <div class="specs">
+              <span>Année : <strong>${v.annee}</strong></span>
+              <span>Kilométrage : <strong>${formatKm(v.km)}</strong></span>
+              <span>Carburant : <strong>${v.carburant}</strong></span>
+              <span>Transmission : <strong>${v.transmission}</strong></span>
+            </div>
+            <p class="car-price">${formatPrix(v.prix)}</p>
+            <div class="car-actions">
+              <a href="detail.html?id=${v.id}" class="btn btn-outline">Voir les détails</a>
+              <a href="${lienWhatsApp(messageAchat)}" class="btn" target="_blank" rel="noopener">Acheter / Nous contacter</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function afficher() {
+      const grille = document.getElementById("grid");
+      const resultats = filtrer();
+
+      document.getElementById("count").textContent = resultats.length;
+
+      if (resultats.length === 0) {
+        grille.innerHTML = `
+          <div class="empty">
+            <h3>Aucun véhicule ne correspond à votre recherche</h3>
+            <p>Essayez de modifier les filtres ou contactez-nous pour une recherche personnalisée.</p>
+            <button id="reset">Réinitialiser les filtres</button>
+          </div>`;
+        document.getElementById("reset").addEventListener("click", reinitialiser);
+        return;
+      }
+
+      grille.innerHTML = resultats.map(carte).join("");
+    }
+
+    /* ==========================================================
+       ÉVÉNEMENTS
+       ========================================================== */
+    document.getElementById("search").addEventListener("input", e => {
+      etat.recherche = e.target.value;
+      afficher();
+    });
+
+    document.getElementById("priceFilter").addEventListener("change", e => {
+      etat.prix = e.target.value; afficher();
+    });
+    document.getElementById("yearFilter").addEventListener("change", e => {
+      etat.annee = e.target.value; afficher();
+    });
+    document.getElementById("stateFilter").addEventListener("change", e => {
+      etat.etat = e.target.value; afficher();
+    });
+    document.getElementById("sortFilter").addEventListener("change", e => {
+      etat.tri = e.target.value; afficher();
+    });
+
+    document.querySelectorAll("#categoryTabs .tab").forEach(bouton => {
+      bouton.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+        bouton.classList.add("active");
+        etat.categorie = bouton.dataset.cat;
+        afficher();
+      });
+    });
+
+    function reinitialiser() {
+      etat.recherche = "";
+      etat.categorie = "all";
+      etat.prix = "all";
+      etat.annee = "all";
+      etat.etat = "all";
+      etat.tri = "price-asc";
+
+      document.getElementById("search").value = "";
+      document.getElementById("priceFilter").value = "all";
+      document.getElementById("yearFilter").value = "all";
+      document.getElementById("stateFilter").value = "all";
+      document.getElementById("sortFilter").value = "price-asc";
+      document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+      document.querySelector('#categoryTabs .tab[data-cat="all"]').classList.add("active");
+
+      afficher();
+    }
+
+    // Menu mobile
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+
+    // Premier affichage
+    afficher();
+  </script>
+
+</body>
+</html>

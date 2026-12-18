@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail du véhicule | ROYAL DRIVE</title>
+  <meta name="description" content="Fiche détaillée d'un véhicule ROYAL DRIVE : photos, caractéristiques, équipements et conditions.">
+  <style>
+    :root {
+      --noir: #080808;
+      --noir-2: #151515;
+      --gris: #A5A5A5;
+      --blanc: #FFFFFF;
+      --or: #C9A45C;
+      --vert: #25D366;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--noir); color: var(--blanc); line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(8, 8, 8, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.2);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; }
+    .logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.95rem; color: var(--gris); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+    .menu-toggle {
+      display: none; background: none; border: none;
+      color: var(--or); font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* ---------- BOUTONS ---------- */
+    .btn {
+      display: inline-block; padding: 13px 26px;
+      border: 1px solid var(--or); background: var(--or); color: var(--noir);
+      font-weight: 600; letter-spacing: 1px; font-size: 0.85rem;
+      cursor: pointer; text-align: center; font-family: inherit;
+      transition: all var(--transition);
+    }
+    .btn:hover { background: transparent; color: var(--or); }
+    .btn-outline { background: transparent; color: var(--or); }
+    .btn-outline:hover { background: var(--or); color: var(--noir); }
+    .btn-whatsapp { background: var(--vert); border-color: var(--vert); color: var(--blanc); }
+    .btn-whatsapp:hover { background: transparent; color: var(--vert); }
+
+    /* ---------- FIL D'ARIANE ---------- */
+    .breadcrumb {
+      padding: 110px 0 20px; font-size: 0.85rem; color: var(--gris);
+    }
+    .breadcrumb a:hover { color: var(--or); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* ---------- FICHE ---------- */
+    .detail { padding: 10px 0 80px; }
+    .detail-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: start;
+    }
+
+    /* Galerie */
+    .gallery-main {
+      width: 100%; height: 460px; object-fit: cover;
+      border: 1px solid rgba(201,164,92,0.25);
+      animation: fadeIn 0.5s ease both;
+    }
+    .gallery-thumbs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px;
+    }
+    .gallery-thumbs button {
+      border: 1px solid rgba(255,255,255,0.1); padding: 0; background: none;
+      cursor: pointer; opacity: 0.55; transition: all var(--transition);
+    }
+    .gallery-thumbs button:hover { opacity: 1; }
+    .gallery-thumbs button.active { opacity: 1; border-color: var(--or); }
+    .gallery-thumbs img { width: 100%; height: 90px; object-fit: cover; }
+
+    /* Infos */
+    .badge {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 2px;
+      text-transform: uppercase; background: var(--or); color: var(--noir);
+      padding: 5px 12px; font-weight: 600; margin-bottom: 14px;
+    }
+    .detail-info h1 { font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 8px; }
+    .cat { color: var(--or); letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 22px; }
+
+    .prix {
+      font-size: 1.9rem; font-weight: 700; color: var(--or); margin-bottom: 4px;
+    }
+    .prix small { font-size: 0.85rem; color: var(--gris); font-weight: 400; }
+    .prix-note { font-size: 0.82rem; color: var(--gris); margin-bottom: 26px; }
+
+    .specs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 28px;
+    }
+    .spec {
+      background: var(--noir-2); padding: 16px 18px;
+    }
+    .spec .label {
+      font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--gris); margin-bottom: 4px;
+    }
+    .spec .valeur { font-size: 1rem; font-weight: 500; }
+
+    .etat-badge {
+      display: inline-block; font-size: 0.85rem; padding: 4px 12px;
+      border: 1px solid var(--vert); color: var(--vert); margin-bottom: 26px;
+    }
+    .etat-badge.sur-demande { border-color: var(--or); color: var(--or); }
+
+    .actions { display: flex; flex-direction: column; gap: 12px; }
+    .actions .btn { width: 100%; padding: 15px; }
+
+    /* Sections de contenu */
+    .content-block {
+      margin-top: 60px; padding-top: 40px;
+      border-top: 1px solid rgba(201,164,92,0.2);
+    }
+    .content-block h2 {
+      font-size: 1.5rem; margin-bottom: 18px;
+    }
+    .content-block p { color: var(--gris); margin-bottom: 14px; max-width: 800px; }
+    .content-block ul { list-style: none; color: var(--gris); }
+    .content-block li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .content-block li::before { content: "— "; color: var(--or); }
+
+    .two-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+    }
+
+    .note-box {
+      background: var(--noir-2); border-left: 2px solid var(--or);
+      padding: 18px 22px; color: var(--gris); font-size: 0.92rem; margin-top: 16px;
+    }
+
+    /* Introuvable */
+    .not-found {
+      text-align: center; padding: 120px 20px;
+    }
+    .not-found h1 { color: var(--or); margin-bottom: 14px; }
+    .not-found p { color: var(--gris); margin-bottom: 30px; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #050505; border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px; margin-bottom: 36px;
+    }
+    .footer-grid h4 { color: var(--or); margin-bottom: 14px; letter-spacing: 1px; }
+    .footer-grid p, .footer-grid li {
+      color: var(--gris); font-size: 0.92rem; margin-bottom: 8px; list-style: none;
+    }
+    .footer-grid a:hover { color: var(--or); }
+    .footer-bottom {
+      text-align: center; color: var(--gris); font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px;
+    }
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--vert);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      z-index: 99; transition: transform var(--transition);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 36px; }
+      .two-cols { grid-template-columns: 1fr; gap: 0; }
+      .gallery-main { height: 320px; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: center; gap: 0;
+        background: var(--noir); padding: 20px 0;
+        transform: translateY(-120%); transition: transform var(--transition);
+        border-bottom: 1px solid rgba(201,164,92,0.2);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links li { padding: 14px 0; width: 100%; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .specs-grid { grid-template-columns: 1fr; }
+      .gallery-main { height: 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav class="container navbar">
+      <a href="index.html" class="logo">ROYAL<span>DRIVE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="vente.html">Vente</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenu rempli par le script -->
+  <main id="app"></main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ROYAL DRIVE</h4>
+          <p>Prestige, confort et excellence.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="vente.html">Vente</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Téléphone : +229 01 42 08 55 10</p>
+          <p>Adresse : Cotonou</p>
+          <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">+229 01 42 08 55 10</a></p>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ROYAL DRIVE. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2290142085510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">&#128172;</a>
+
+  <script>
+    /* ==========================================================
+       PHOTOS (réutilisables pour les galeries)
+       ========================================================== */
+    const PHOTOS = {
+      berline1: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80",
+      suv1:     "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
+      berline2: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80",
+      suv2:     "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80",
+      luxe1:    "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80",
+      citadine1:"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80",
+      citadine2:"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80",
+      luxe2:    "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
+      suv3:     "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
+      berline3: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=1200&q=80"
+    };
+
+    /* ==========================================================
+       CATALOGUE : VENTE
+       Pour modifier un véhicule, changez directement ses valeurs.
+       ========================================================== */
+    const catalogueVente = [
+      {
+        id: 1, marque: "Mercedes-Benz", modele: "Classe C", annee: 2022, prix: 32500000,
+        km: 35000, carburant: "Essence", transmission: "Automatique", etat: "Excellent",
+        categorie: "berline", photos: [PHOTOS.berline1, PHOTOS.berline2, PHOTOS.berline3],
+        description: "Berline élégante et bien entretenue, à l'intérieur soigné. Historique d'entretien disponible sur demande.",
+        equipements: ["Climatisation automatique", "Écran tactile multimédia", "Caméra de recul", "Sièges en cuir"],
+        conditions: "Vente avec documents à jour. Visite du véhicule sur rendez-vous."
+      },
+      {
+        id: 2, marque: "Toyota", modele: "RAV4", annee: 2021, prix: 24800000,
+        km: 48000, carburant: "Hybride", transmission: "Automatique", etat: "Très bon",
+        categorie: "suv", photos: [PHOTOS.suv1, PHOTOS.suv2, PHOTOS.suv3],
+        description: "SUV hybride spacieux, idéal pour la ville comme pour la route. Faible consommation et grand coffre.",
+        equipements: ["Régulateur de vitesse adaptatif", "Caméra 360°", "Toit ouvrant", "Jantes alliage 18 pouces"],
+        conditions: "Véhicule vendu avec contrôle technique à jour. Reprise de votre ancien véhicule possible."
+      },
+      {
+        id: 3, marque: "Hyundai", modele: "Tucson", annee: 2020, prix: 18500000,
+        km: 62000, carburant: "Essence", transmission: "Manuelle", etat: "Bon",
+        categorie: "suv", photos: [PHOTOS.suv2, PHOTOS.suv1, PHOTOS.suv3],
+        description: "SUV familial au bon rapport qualité-prix. Quelques traces d'usage, mécanique suivie.",
+        equipements: ["Climatisation", "Bluetooth", "Caméra de recul", "Vitres électriques"],
+        conditions: "Vendu en l'état. Possibilité de négocier après visite."
+      },
+      {
+        id: 4, marque: "Audi", modele: "A6", annee: 2019, prix: 29900000,
+        km: 54000, carburant: "Essence", transmission: "Automatique", etat: "Très bon",
+        categorie: "luxe", photos: [PHOTOS.luxe1, PHOTOS.berline1, PHOTOS.berline2],
+        description: "Berline de luxe au confort raffiné et à la finition soignée. Conduite souple et silencieuse.",
+        equipements: ["Sièges chauffants", "Système audio premium", "Navigation GPS", "Éclairage LED"],
+        conditions: "Vente avec documents à jour. Garantie de mécanique disponible à l'achat."
+      },
+      {
+        id: 5, marque: "Kia", modele: "Picanto", annee: 2021, prix: 7900000,
+        km: 28000, carburant: "Essence", transmission: "Manuelle", etat: "Excellent",
+        categorie: "citadine", photos: [PHOTOS.citadine1, PHOTOS.citadine2, PHOTOS.berline2],
+        description: "Citadine compacte et économique, parfaite pour circuler en ville et se garer facilement.",
+        equipements: ["Climatisation", "Bluetooth", "Verrouillage centralisé", "Airbags"],
+        conditions: "Véhicule peu kilométré, vendu avec carnet d'entretien."
+      },
+      {
+        id: 6, marque: "Volkswagen", modele: "Golf 8", annee: 2020, prix: 14200000,
+        km: 51000, carburant: "Diesel", transmission: "Automatique", etat: "Très bon",
+        categorie: "citadine", photos: [PHOTOS.citadine2, PHOTOS.citadine1, PHOTOS.berline3],
+        description: "Compacte sportive et agréable à conduire, avec une boîte automatique fluide.",
+        equipements: ["Écran tactile", "Régulateur de vitesse", "Aide au stationnement", "Sièges sport"],
+        conditions: "Vente avec contrôle technique à jour."
+      },
+      {
+        id: 7, marque: "Lexus", modele: "RX 350", annee: 2023, prix: 58000000,
+        km: 12000, carburant: "Hybride", transmission: "Automatique", etat: "Excellent",
+        categorie: "luxe", photos: [PHOTOS.luxe2, PHOTOS.luxe1, PHOTOS.suv1],
+        description: "SUV de luxe hybride très peu kilométré, au confort exceptionnel et à la finition impeccable.",
+        equipements: ["Toit panoramique", "Sièges en cuir ventilés", "Caméra 360°", "Système audio premium"],
+        conditions: "Véhicule quasi neuf, documents complets. Visite sur rendez-vous."
+      },
+      {
+        id: 8, marque: "Peugeot", modele: "3008", annee: 2018, prix: 13900000,
+        km: 84000, carburant: "Diesel", transmission: "Manuelle", etat: "Bon",
+        categorie: "suv", photos: [PHOTOS.suv3, PHOTOS.suv2, PHOTOS.suv1],
+        description: "SUV pratique et spacieux, adapté aux longs trajets et aux familles.",
+        equipements: ["Climatisation", "Régulateur de vitesse", "Caméra de recul", "Vitres électriques"],
+        conditions: "Vendu en l'état avec contrôle technique à jour."
+      },
+      {
+        id: 9, marque: "BMW", modele: "Série 3", annee: 2022, prix: 36800000,
+        km: 22000, carburant: "Essence", transmission: "Automatique", etat: "Excellent",
+        categorie: "berline", photos: [PHOTOS.berline3, PHOTOS.luxe1, PHOTOS.berline1],
+        description: "Berline sportive et élégante, peu kilométrée, pour une conduite dynamique au quotidien.",
+        equipements: ["Affichage tête haute", "Sièges chauffants", "Caméra de recul", "Régulateur adaptatif"],
+        conditions: "Vente avec documents à jour. Visite sur rendez-vous."
+      }
+    ];
+
+    /* ==========================================================
+       CATALOGUE : LOCATION
+       ========================================================== */
+    const catalogueLocation = [
+      {
+        id: 1, marque: "Kia", modele: "Picanto", places: 4, tarifJour: 25000,
+        carburant: "Essence", transmission: "Manuelle", dispo: "Disponible",
+        categorie: "citadine", photos: [PHOTOS.citadine1, PHOTOS.citadine2, PHOTOS.berline2],
+        description: "Citadine idéale pour vos déplacements urbains. Petite, économique et facile à garer.",
+        equipements: ["Climatisation", "Bluetooth", "Verrouillage centralisé"],
+        conditions: "Carburant rendu au même niveau. Permis de conduire en cours de validité exigé."
+      },
+      {
+        id: 2, marque: "Volkswagen", modele: "Polo", places: 5, tarifJour: 30000,
+        carburant: "Essence", transmission: "Manuelle", dispo: "Disponible",
+        categorie: "citadine", photos: [PHOTOS.citadine2, PHOTOS.citadine1, PHOTOS.berline3],
+        description: "Compacte confortable, parfaite pour un usage en ville ou pour une escapade à deux.",
+        equipements: ["Climatisation", "Écran tactile", "Régulateur de vitesse"],
+        conditions: "Carburant rendu au même niveau. Permis de conduire en cours de validité exigé."
+      },
+      {
+        id: 3, marque: "Toyota", modele: "Corolla", places: 5, tarifJour: 55000,
+        carburant: "Hybride", transmission: "Automatique", dispo: "Disponible",
+        categorie: "berline", photos: [PHOTOS.berline1, PHOTOS.berline2, PHOTOS.berline3],
+        description: "Berline hybride économique et confortable, idéale pour les trajets professionnels et familiaux.",
+        equipements: ["Climatisation automatique", "Caméra de recul", "Bluetooth"],
+        conditions: "Carburant rendu au même niveau. Dépôt de garantie selon conditions de l'agence."
+      },
+      {
+        id: 4, marque: "BMW", modele: "Série 5", places: 5, tarifJour: 85000,
+        carburant: "Diesel", transmission: "Automatique", dispo: "Disponible",
+        categorie: "berline", photos: [PHOTOS.berline3, PHOTOS.luxe1, PHOTOS.berline1],
+        description: "Berline haut de gamme pour vos événements, rendez-vous et déplacements d'affaires.",
+        equipements: ["Sièges en cuir", "Navigation GPS", "Caméra de recul", "Climatisation automatique"],
+        conditions: "Carburant rendu au même niveau. Chauffeur disponible en option sur demande."
+      },
+      {
+        id: 5, marque: "Toyota", modele: "RAV4", places: 5, tarifJour: 75000,
+        carburant: "Hybride", transmission: "Automatique", dispo: "Sur demande",
+        categorie: "suv", photos: [PHOTOS.suv1, PHOTOS.suv2, PHOTOS.suv3],
+        description: "SUV spacieux et polyvalent, adapté aux week-ends en famille et aux routes difficiles.",
+        equipements: ["Caméra 360°", "Régulateur adaptatif", "Climatisation automatique"],
+        conditions: "Disponibilité à confirmer par l'agence. Permis de conduire en cours de validité exigé."
+      },
+      {
+        id: 6, marque: "Range Rover", modele: "Velar", places: 5, tarifJour: 150000,
+        carburant: "Diesel", transmission: "Automatique", dispo: "Sur demande",
+        categorie: "luxe", photos: [PHOTOS.luxe2, PHOTOS.luxe1, PHOTOS.suv1],
+        description: "SUV de luxe pour une expérience de conduite premium, idéale pour vos occasions spéciales.",
+        equipements: ["Sièges en cuir", "Toit panoramique", "Système audio premium", "Chauffeur en option"],
+        conditions: "Disponibilité et tarif définitifs à confirmer par l'agence. Dépôt de garantie requis."
+      }
+    ];
+
+    /* ==========================================================
+       OUTILS
+       ========================================================== */
+    const WHATSAPP_NUMERO = "2290142085510";
+    const LIBELLES_CAT = {
+      citadine: "Économique & citadine",
+      berline: "Berline",
+      suv: "SUV & 4x4",
+      luxe: "Véhicule de luxe"
+    };
+
+    const formatPrix = (n) => n.toLocaleString("fr-FR") + " FCFA";
+    const formatKm = (n) => n.toLocaleString("fr-FR") + " km";
+    const titre = (v) => v.marque + " " + v.modele;
+    const lienWhatsApp = (texte) =>
+      "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texte);
+
+    /* ==========================================================
+       LECTURE DE L'URL : detail.html?type=vente&id=1 ou ?type=location&id=1
+       ========================================================== */
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type") === "location" ? "location" : "vente";
+    const id = Number(params.get("id"));
+    const catalogue = type === "location" ? catalogueLocation : catalogueVente;
+    const v = catalogue.find(item => item.id === id);
+
+    /* ==========================================================
+       AFFICHAGE
+       ========================================================== */
+    const app = document.getElementById("app");
+
+    function afficherIntrouvable() {
+      app.innerHTML = `
+        <div class="container not-found">
+          <h1>Véhicule introuvable</h1>
+          <p>Ce véhicule n'existe pas ou n'est plus proposé.</p>
+          <a href="${type === "location" ? "location.html" : "vente.html"}" class="btn">Retour aux véhicules</a>
+        </div>`;
+    }
+
+    function afficherFiche() {
+      const estLocation = type === "location";
+      const messageContact = estLocation
+        ? `Bonjour ROYAL DRIVE, je souhaite obtenir des renseignements sur la location de la ${titre(v)} (${formatPrix(v.tarifJour)} / jour).`
+        : `Bonjour ROYAL DRIVE, je suis intéressé(e) par la ${titre(v)} ${v.annee} (${formatPrix(v.prix)}). Pouvez-vous me renseigner ?`;
+
+      const specsVente = `
+        <div class="spec"><div class="label">Année</div><div class="valeur">${v.annee}</div></div>
+        <div class="spec"><div class="label">Kilométrage</div><div class="valeur">${formatKm(v.km)}</div></div>
+        <div class="spec"><div class="label">Carburant</div><div class="valeur">${v.carburant}</div></div>
+        <div class="spec"><div class="label">Transmission</div><div class="valeur">${v.transmission}</div></div>`;
+
+      const specsLocation = `
+        <div class="spec"><div class="label">Places</div><div class="valeur">${v.places}</div></div>
+        <div class="spec"><div class="label">Carburant</div><div class="valeur">${v.carburant}</div></div>
+        <div class="spec"><div class="label">Transmission</div><div class="valeur">${v.transmission}</div></div>
+        <div class="spec"><div class="label">Catégorie</div><div class="valeur">${LIBELLES_CAT[v.categorie]}</div></div>`;
+
+      const prixBloc = estLocation
+        ? `<p class="prix">${formatPrix(v.tarifJour)} <small>/ jour</small></p>
+           <p class="prix-note">Tarif indicatif, à confirmer par l'agence.</p>`
+        : `<p class="prix">${formatPrix(v.prix)}</p>
+           <p class="prix-note">Prix indicatif, à confirmer par l'agence.</p>`;
+
+      const etatBloc = estLocation
+        ? `<span class="etat-badge ${v.dispo === "Sur demande" ? "sur-demande" : ""}">Disponibilité : ${v.dispo}</span>`
+        : `<span class="etat-badge">État : ${v.etat}</span>`;
+
+      const boutonsAction = estLocation
+        ? `<a href="location.html?vehicule=${v.id}" class="btn">Louer ce véhicule</a>
+           <a href="${lienWhatsApp(messageContact)}" class="btn btn-whatsapp" target="_blank" rel="noopener">Demander des renseignements</a>`
+        : `<a href="${lienWhatsApp(messageContact)}" class="btn btn-whatsapp" target="_blank" rel="noopener">Acheter / Nous contacter</a>`;
+
+      const badge = estLocation ? "Location" : "Vente";
+      const retour = estLocation ? "location.html" : "vente.html";
+      const retourLibelle = estLocation ? "Location" : "Vente";
+
+      app.innerHTML = `
+        <div class="container breadcrumb">
+          <a href="index.html">Accueil</a><span>/</span>
+          <a href="${retour}">${retourLibelle}</a><span>/</span>
+          ${titre(v)}
+        </div>
+
+        <section class="detail">
+          <div class="container detail-grid">
+
+            <!-- Galerie -->
+            <div>
+              <img id="photoPrincipale" class="gallery-main" src="${v.photos[0]}" alt="${titre(v)} : photo 1">
+              <div class="gallery-thumbs">
+                ${v.photos.map((url, i) => `
+                  <button class="${i === 0 ? "active" : ""}" data-index="${i}" aria-label="Photo ${i + 1}">
+                    <img src="${url}" alt="${titre(v)} : miniature ${i + 1}" loading="lazy">
+                  </button>`).join("")}
+              </div>
+            </div>
+
+            <!-- Informations -->
+            <div class="detail-info">
+              <span class="badge">${badge}</span>
+              <h1>${titre(v)}</h1>
+              <p class="cat">${LIBELLES_CAT[v.categorie]}</p>
+
+              ${prixBloc}
+              ${etatBloc}
+
+              <div class="specs-grid">
+                ${estLocation ? specsLocation : specsVente}
+              </div>
+
+              <div class="actions">
+                ${boutonsAction}
+              </div>
+            </div>
+          </div>
+
+          <div class="container">
+            <!-- Description -->
+            <div class="content-block">
+              <h2>Description</h2>
+              <p>${v.description}</p>
+            </div>
+
+            <div class="two-cols">
+              <!-- Équipements -->
+              <div class="content-block">
+                <h2>Équipements et options</h2>
+                <ul>
+                  ${v.equipements.map(eq => `<li>${eq}</li>`).join("")}
+                </ul>
+              </div>
+
+              <!-- Conditions -->
+              <div class="content-block">
+                <h2>${estLocation ? "Conditions de location" : "Conditions particulières"}</h2>
+                <p>${v.conditions}</p>
+                <div class="note-box">
+                  ${estLocation
+                    ? "Votre demande n'est pas une réservation confirmée. L'agence vous confirmera la disponibilité et le tarif définitif."
+                    : "Les informations affichées sont données à titre indicatif. Pour toute question, contactez l'agence sur WhatsApp."}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+
+      // Changer la photo principale au clic sur une miniature
+      const principale = document.getElementById("photoPrincipale");
+      app.querySelectorAll(".gallery-thumbs button").forEach(bouton => {
+        bouton.addEventListener("click", () => {
+          const index = Number(bouton.dataset.index);
+          principale.src = v.photos[index];
+          principale.alt = `${titre(v)} : photo ${index + 1}`;
+          app.querySelectorAll(".gallery-thumbs button").forEach(b => b.classList.remove("active"));
+          bouton.classList.add("active");
+        });
+      });
+
+      document.title = `${titre(v)} | ROYAL DRIVE`;
+    }
+
+    if (v) afficherFiche(); else afficherIntrouvable();
+
+    // Menu mobile
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+  </script>
+
+</body>
+</html>

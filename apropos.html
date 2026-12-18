@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos | ROYAL DRIVE</title>
+  <meta name="description" content="Découvrez ROYAL DRIVE : notre histoire, notre mission, nos valeurs et les raisons de nous faire confiance pour la vente et la location de véhicules.">
+  <style>
+    :root {
+      --noir: #080808;
+      --noir-2: #151515;
+      --gris: #A5A5A5;
+      --blanc: #FFFFFF;
+      --or: #C9A45C;
+      --vert: #25D366;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--noir); color: var(--blanc); line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(8, 8, 8, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.2);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; }
+    .logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.95rem; color: var(--gris); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+    .menu-toggle {
+      display: none; background: none; border: none;
+      color: var(--or); font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* ---------- BOUTONS ---------- */
+    .btn {
+      display: inline-block; padding: 13px 26px;
+      border: 1px solid var(--or); background: var(--or); color: var(--noir);
+      font-weight: 600; letter-spacing: 1px; font-size: 0.85rem;
+      cursor: pointer; text-align: center; font-family: inherit;
+      transition: all var(--transition);
+    }
+    .btn:hover { background: transparent; color: var(--or); }
+    .btn-outline { background: transparent; color: var(--or); }
+    .btn-outline:hover { background: var(--or); color: var(--noir); }
+
+    .eyebrow {
+      color: var(--or); letter-spacing: 3px;
+      text-transform: uppercase; font-size: 0.8rem; margin-bottom: 10px;
+    }
+
+    /* ---------- HERO ---------- */
+    .page-hero {
+      padding: 150px 0 80px; text-align: center;
+      background:
+        linear-gradient(180deg, rgba(8,8,8,0.6) 0%, rgba(8,8,8,1) 100%),
+        url("https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 14px; }
+    .page-hero p { color: var(--gris); max-width: 640px; margin: 0 auto; }
+
+    section { padding: 90px 0; }
+    .bg-alt { background: var(--noir-2); }
+
+    .section-title { text-align: center; margin-bottom: 56px; }
+    .section-title h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-top: 6px; }
+    .section-title .line {
+      width: 60px; height: 2px; background: var(--or); margin: 18px auto 0;
+    }
+
+    /* ---------- HISTOIRE ---------- */
+    .two-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .two-cols p { color: var(--gris); margin-bottom: 16px; }
+    .two-cols h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 6px 0 22px; }
+    .image-frame {
+      height: 400px;
+      background: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80") center/cover;
+      border: 1px solid rgba(201,164,92,0.3);
+    }
+
+    /* ---------- MISSION / VISION ---------- */
+    .cards-2 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+    }
+    .card {
+      padding: 44px 36px; background: var(--noir-2);
+      border: 1px solid rgba(201,164,92,0.25);
+      transition: all var(--transition);
+    }
+    .card:hover { border-color: var(--or); transform: translateY(-4px); }
+    .card h3 { color: var(--or); font-size: 1.4rem; margin-bottom: 14px; }
+    .card p { color: var(--gris); }
+
+    /* ---------- VALEURS ---------- */
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px;
+    }
+    .value {
+      text-align: center; padding: 34px 22px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .value .icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .value h4 { font-size: 1.1rem; margin-bottom: 10px; color: var(--or); }
+    .value p { color: var(--gris); font-size: 0.92rem; }
+
+    /* ---------- EXPÉRIENCE (chiffres à compléter) ---------- */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;
+      text-align: center;
+    }
+    .stat .num {
+      font-size: 2.8rem; font-weight: 700; color: var(--or); line-height: 1.1;
+    }
+    .stat .label { color: var(--gris); font-size: 0.92rem; margin-top: 8px; }
+
+    /* ---------- CONFIANCE ---------- */
+    .trust-list { list-style: none; max-width: 760px; margin: 0 auto; }
+    .trust-list li {
+      display: flex; gap: 18px; padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--gris);
+    }
+    .trust-list li::before {
+      content: "✓"; color: var(--or); font-weight: 700; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .trust-list strong { color: var(--blanc); font-weight: 500; }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      text-align: center; padding: 90px 0;
+      background: var(--noir-2); border-top: 1px solid rgba(201,164,92,0.2);
+    }
+    .cta h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 14px; }
+    .cta p { color: var(--gris); margin-bottom: 30px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #050505; border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px; margin-bottom: 36px;
+    }
+    .footer-grid h4 { color: var(--or); margin-bottom: 14px; letter-spacing: 1px; }
+    .footer-grid p, .footer-grid li {
+      color: var(--gris); font-size: 0.92rem; margin-bottom: 8px; list-style: none;
+    }
+    .footer-grid a:hover { color: var(--or); }
+    .footer-bottom {
+      text-align: center; color: var(--gris); font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px;
+    }
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--vert);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      z-index: 99; transition: transform var(--transition);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .two-cols { grid-template-columns: 1fr; gap: 40px; }
+      .image-frame { height: 280px; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: center; gap: 0;
+        background: var(--noir); padding: 20px 0;
+        transform: translateY(-120%); transition: transform var(--transition);
+        border-bottom: 1px solid rgba(201,164,92,0.2);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links li { padding: 14px 0; width: 100%; text-align: center; }
+      section { padding: 65px 0; }
+      .page-hero { padding: 120px 0 60px; }
+    }
+    @media (max-width: 480px) {
+      .cta-buttons .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav class="container navbar">
+      <a href="index.html" class="logo">ROYAL<span>DRIVE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="vente.html">Vente</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="apropos.html" class="active">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">À propos</p>
+      <h1>Une agence au service de votre mobilité</h1>
+      <p>Prestige, confort et excellence : voilà ce qui guide chacune de nos actions.</p>
+    </div>
+  </section>
+
+  <!-- ==================== HISTOIRE ==================== -->
+  <section>
+    <div class="container two-cols">
+      <div>
+        <p class="eyebrow">Notre histoire</p>
+        <h2>Une passion pour l'automobile</h2>
+        <p>ROYAL DRIVE est née de la volonté de proposer une alternative exigeante dans l'univers de l'automobile : des véhicules sélectionnés avec soin, des informations claires et un accompagnement humain.</p>
+        <p>Depuis sa création, l'agence s'est construite autour de la confiance avec ses clients, qu'ils achètent un véhicule ou qu'ils le louent pour quelques jours.</p>
+      </div>
+      <div class="image-frame" role="img" aria-label="Véhicule ROYAL DRIVE"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION & VISION ==================== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-title">
+        <p class="eyebrow">Ce qui nous anime</p>
+        <h2>Mission et vision</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="cards-2">
+        <div class="card">
+          <h3>Notre mission</h3>
+          <p>Offrir à chaque client un véhicule adapté à ses besoins, à l'achat comme à la location, avec transparence et qualité de service.</p>
+        </div>
+        <div class="card">
+          <h3>Notre vision</h3>
+          <p>Devenir la référence de la vente et de la location automobile, reconnue pour son professionnalisme, son élégance et la satisfaction de ses clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALEURS ==================== -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <p class="eyebrow">Nos valeurs</p>
+        <h2>Ce qui nous guide</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value">
+          <div class="icon">&#9733;</div>
+          <h4>Excellence</h4>
+          <p>Un niveau d'exigence élevé sur chaque véhicule et chaque échange.</p>
+        </div>
+        <div class="value">
+          <div class="icon">&#9998;</div>
+          <h4>Transparence</h4>
+          <p>Des prix et des états clairement indiqués, sans frais cachés.</p>
+        </div>
+        <div class="value">
+          <div class="icon">&#9829;</div>
+          <h4>Proximité</h4>
+          <p>Une équipe disponible pour répondre à vos questions, simplement.</p>
+        </div>
+        <div class="value">
+          <div class="icon">&#10004;</div>
+          <h4>Fiabilité</h4>
+          <p>Des engagements tenus, du premier contact à la remise des clés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPÉRIENCE ==================== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-title">
+        <p class="eyebrow">Notre expérience</p>
+        <h2>En chiffres</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">5</div>
+          <div class="label">années d'expérience</div>
+        </div>
+        <div class="stat">
+          <div class="num">98</div>
+          <div class="label">véhicules vendus</div>
+        </div>
+        <div class="stat">
+          <div class="num">35</div>
+          <div class="label">véhicules en location</div>
+        </div>
+        <div class="stat">
+          <div class="num">505</div>
+          <div class="label">clients satisfaits</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POURQUOI NOUS FAIRE CONFIANCE ==================== -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <p class="eyebrow">Pourquoi nous faire confiance</p>
+        <h2>Nos engagements</h2>
+        <div class="line"></div>
+      </div>
+
+      <ul class="trust-list">
+        <li><span><strong>Des véhicules contrôlés.</strong> Chaque véhicule est vérifié avant d'être proposé à la vente ou à la location.</span></li>
+        <li><span><strong>Des informations claires.</strong> Caractéristiques, prix et conditions sont affichés avant toute décision.</span></li>
+        <li><span><strong>Un contact direct.</strong> Appel ou WhatsApp, nous répondons à vos demandes rapidement.</span></li>
+        <li><span><strong>Un accompagnement jusqu'au bout.</strong> Nous vous guidons pour la vente, la location ou une demande spécifique.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="cta">
+    <div class="container">
+      <h2>Prêt à prendre la route ?</h2>
+      <p>Découvrez nos véhicules ou contactez-nous directement.</p>
+      <div class="cta-buttons">
+        <a href="vente.html" class="btn">Voir les véhicules à la vente</a>
+        <a href="location.html" class="btn btn-outline">Voir les véhicules en location</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ROYAL DRIVE</h4>
+          <p>Prestige, confort et excellence.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="vente.html">Vente</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Téléphone : <a href="tel:+2290142085510">+229 01 42 08 55 10</a></p>
+          <p>Email : <a href="mailto:nadineadjovi908@gmail.com">nadineadjovi908@gmail.com</a></p>
+          <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">+229 01 42 08 55 10</a></p>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ROYAL DRIVE. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2290142085510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">&#128172;</a>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+  </script>
+
+</body>
+</html>

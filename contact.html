@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | ROYAL DRIVE</title>
+  <meta name="description" content="Contactez ROYAL DRIVE par téléphone, WhatsApp ou email, ou envoyez-nous un message directement depuis le site.">
+  <style>
+    :root {
+      --noir: #080808;
+      --noir-2: #151515;
+      --gris: #A5A5A5;
+      --blanc: #FFFFFF;
+      --or: #C9A45C;
+      --vert: #25D366;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--noir); color: var(--blanc); line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(8, 8, 8, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.2);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; }
+    .logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.95rem; color: var(--gris); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+    .menu-toggle {
+      display: none; background: none; border: none;
+      color: var(--or); font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* ---------- BOUTONS ---------- */
+    .btn {
+      display: inline-block; padding: 13px 26px;
+      border: 1px solid var(--or); background: var(--or); color: var(--noir);
+      font-weight: 600; letter-spacing: 1px; font-size: 0.85rem;
+      cursor: pointer; text-align: center; font-family: inherit;
+      transition: all var(--transition);
+    }
+    .btn:hover { background: transparent; color: var(--or); }
+    .btn-outline { background: transparent; color: var(--or); }
+    .btn-outline:hover { background: var(--or); color: var(--noir); }
+    .btn-whatsapp { background: var(--vert); border-color: var(--vert); color: var(--blanc); }
+    .btn-whatsapp:hover { background: transparent; color: var(--vert); }
+
+    .eyebrow {
+      color: var(--or); letter-spacing: 3px;
+      text-transform: uppercase; font-size: 0.8rem; margin-bottom: 10px;
+    }
+
+    /* ---------- HERO ---------- */
+    .page-hero {
+      padding: 150px 0 70px; text-align: center;
+      background:
+        linear-gradient(180deg, rgba(8,8,8,0.6) 0%, rgba(8,8,8,1) 100%),
+        url("https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 14px; }
+    .page-hero p { color: var(--gris); max-width: 620px; margin: 0 auto; }
+
+    section { padding: 90px 0; }
+    .bg-alt { background: var(--noir-2); }
+
+    /* ---------- COORDONNÉES ---------- */
+    .contact-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px;
+    }
+    .contact-card {
+      padding: 36px 26px; text-align: center;
+      background: var(--noir-2); border: 1px solid rgba(255,255,255,0.06);
+      transition: all var(--transition);
+    }
+    .contact-card:hover { border-color: var(--or); transform: translateY(-4px); }
+    .contact-card .icon { font-size: 2rem; margin-bottom: 14px; }
+    .contact-card h3 { color: var(--or); font-size: 1.1rem; margin-bottom: 12px; }
+    .contact-card p, .contact-card a {
+      color: var(--gris); font-size: 0.95rem; display: block; margin-bottom: 6px;
+    }
+    .contact-card a:hover { color: var(--or); }
+    .contact-card .btn { margin-top: 14px; padding: 10px 20px; font-size: 0.8rem; }
+
+    /* ---------- FORMULAIRE ET CARTE ---------- */
+    .two-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;
+    }
+    .two-cols h2 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); margin-bottom: 14px; }
+    .two-cols > div > p { color: var(--gris); margin-bottom: 24px; }
+
+    .form { display: grid; gap: 16px; }
+    .form .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form label {
+      display: block; font-size: 0.72rem; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--gris); margin-bottom: 6px;
+    }
+    .form .req { color: var(--or); }
+    .form input, .form select, .form textarea {
+      width: 100%; padding: 12px 14px;
+      background: var(--noir); color: var(--blanc);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.92rem; font-family: inherit;
+    }
+    .form textarea { resize: vertical; min-height: 140px; }
+    .form input:focus, .form select:focus, .form textarea:focus {
+      outline: none; border-color: var(--or);
+    }
+    .form select option { background: var(--noir); }
+    .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #E57373; }
+    .field .erreur { color: #E57373; font-size: 0.78rem; margin-top: 4px; display: none; }
+    .field.invalid .erreur { display: block; }
+    .form-error { display: none; color: #E57373; font-size: 0.9rem; }
+    .form-error.visible { display: block; }
+    .form-note {
+      font-size: 0.82rem; color: var(--gris);
+      padding-left: 14px; border-left: 2px solid var(--or);
+    }
+    .form .btn { width: 100%; padding: 15px; }
+
+    .map-box {
+      height: 320px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      background:
+        linear-gradient(rgba(8,8,8,0.75), rgba(8,8,8,0.75)),
+        url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80") center/cover;
+      border: 1px solid rgba(201,164,92,0.3);
+      padding: 20px;
+    }
+    .map-box p { color: var(--gris); margin-bottom: 16px; }
+    .address-box {
+      margin-top: 24px; padding: 22px;
+      background: var(--noir-2); border-left: 2px solid var(--or);
+    }
+    .address-box h4 { color: var(--or); margin-bottom: 8px; letter-spacing: 1px; }
+    .address-box p { color: var(--gris); font-size: 0.95rem; }
+
+    /* ---------- RÉSEAUX ---------- */
+    .socials {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+    .socials a {
+      padding: 12px 24px; border: 1px solid rgba(201,164,92,0.4);
+      color: var(--gris); font-size: 0.9rem; letter-spacing: 1px;
+      transition: all var(--transition);
+    }
+    .socials a:hover { background: var(--or); color: var(--noir); border-color: var(--or); }
+
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-top: 6px; }
+    .section-title .line { width: 60px; height: 2px; background: var(--or); margin: 18px auto 0; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #050505; border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px; margin-bottom: 36px;
+    }
+    .footer-grid h4 { color: var(--or); margin-bottom: 14px; letter-spacing: 1px; }
+    .footer-grid p, .footer-grid li {
+      color: var(--gris); font-size: 0.92rem; margin-bottom: 8px; list-style: none;
+    }
+    .footer-grid a:hover { color: var(--or); }
+    .footer-bottom {
+      text-align: center; color: var(--gris); font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px;
+    }
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--vert);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      z-index: 99; transition: transform var(--transition);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .two-cols { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: center; gap: 0;
+        background: var(--noir); padding: 20px 0;
+        transform: translateY(-120%); transition: transform var(--transition);
+        border-bottom: 1px solid rgba(201,164,92,0.2);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links li { padding: 14px 0; width: 100%; text-align: center; }
+      section { padding: 65px 0; }
+      .page-hero { padding: 120px 0 50px; }
+    }
+    @media (max-width: 480px) {
+      .form .grid-2 { grid-template-columns: 1fr; }
+      .socials a { width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav class="container navbar">
+      <a href="index.html" class="logo">ROYAL<span>DRIVE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="vente.html">Vente</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Parlons de votre projet</h1>
+      <p>Appelez-nous, écrivez-nous sur WhatsApp ou envoyez-nous un message directement depuis ce site.</p>
+    </div>
+  </section>
+
+  <!-- ==================== COORDONNÉES ==================== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="icon">&#9742;</div>
+          <h3>Téléphone</h3>
+          <a href="tel:+2290142085510">+229 01 42 08 55 10</a>
+          <a href="tel:+2290142085510" class="btn btn-outline">Appeler</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon">&#128172;</div>
+          <h3>WhatsApp</h3>
+          <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">+229 01 42 08 55 10</a>
+          <a href="https://wa.me/2290142085510?text=Bonjour%20ROYAL%20DRIVE%2C%20je%20souhaite%20obtenir%20des%20renseignements." class="btn btn-whatsapp" target="_blank" rel="noopener">Écrire</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon">&#9993;</div>
+          <h3>Email</h3>
+          <a href="mailto:nadineadjovi908@gmail.com">nadineadjovi908@gmail.com</a>
+          <a href="mailto:nadineadjovi908@gmail.com" class="btn btn-outline">Envoyer un email</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon">&#9906;</div>
+          <h3>Adresse</h3>
+          <p> Cotonou </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=ROYAL+DRIVE" target="_blank" rel="noopener" class="btn btn-outline">Voir sur la carte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FORMULAIRE & CARTE ==================== -->
+  <section>
+    <div class="container two-cols">
+
+      <!-- Formulaire de contact -->
+      <div>
+        <h2>Envoyez-nous un message</h2>
+        <p>Votre message est transmis directement à l'agence via WhatsApp. Aucune donnée n'est conservée sur le site.</p>
+
+        <form class="form" id="formContact" novalidate>
+          <div class="grid-2">
+            <div class="field" id="champNom">
+              <label for="nom">Nom <span class="req">*</span></label>
+              <input type="text" id="nom" autocomplete="name">
+              <div class="erreur">Veuillez saisir votre nom.</div>
+            </div>
+            <div class="field" id="champTel">
+              <label for="telephone">Téléphone <span class="req">*</span></label>
+              <input type="tel" id="telephone" placeholder="2290142085510" autocomplete="tel">
+              <div class="erreur">Veuillez saisir un numéro valide.</div>
+            </div>
+          </div>
+
+          <div class="field" id="champEmail">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email">
+            <div class="erreur">Veuillez saisir une adresse email valide.</div>
+          </div>
+
+          <div class="field" id="champObjet">
+            <label for="objet">Objet <span class="req">*</span></label>
+            <select id="objet">
+              <option value="">Choisir un objet</option>
+              <option value="Achat de véhicule">Achat de véhicule</option>
+              <option value="Location de véhicule">Location de véhicule</option>
+              <option value="Renseignements">Renseignements</option>
+              <option value="Autre">Autre</option>
+            </select>
+            <div class="erreur">Veuillez choisir un objet.</div>
+          </div>
+
+          <div class="field" id="champMessage">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" placeholder="Écrivez votre message ici"></textarea>
+            <div class="erreur">Veuillez saisir votre message.</div>
+          </div>
+
+          <div class="form-error" id="formError">Merci de corriger les champs signalés avant d'envoyer votre message.</div>
+
+          <p class="form-note">Vous serez redirigé vers WhatsApp pour envoyer votre message à l'agence.</p>
+
+          <button type="submit" class="btn btn-whatsapp">Envoyer sur WhatsApp</button>
+        </form>
+      </div>
+
+      <!-- Carte et adresse -->
+      <div>
+        <h2>Nous trouver</h2>
+        <p>Retrouvez-nous à l'adresse ci-dessous ou ouvrez la carte pour préparer votre itinéraire.</p>
+
+        <div class="map-box">
+          <p>Carte interactive</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=ROYAL+DRIVE" target="_blank" rel="noopener" class="btn btn-outline">Ouvrir dans Google Maps</a>
+        </div>
+
+        <div class="address-box">
+          <h4>Adresse</h4>
+          <p>Cotonou</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RÉSEAUX SOCIAUX ==================== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-title">
+        <p class="eyebrow">Réseaux sociaux</p>
+        <h2>Suivez-nous</h2>
+        <div class="line"></div>
+      </div>
+      <div class="socials">
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ROYAL DRIVE</h4>
+          <p>Prestige, confort et excellence.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="vente.html">Vente</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Téléphone : <a href="tel:+2290142085510">+229 01 42 08 55 10</a></p>
+          <p>Email : <a href="mailto:nadineadjovi908@gmail.com">nadineadjovi908@gmail.com</a></p>
+          <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">+229 01 42 08 55 10</a></p>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ROYAL DRIVE. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2290142085510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">&#128172;</a>
+
+  <script>
+    const WHATSAPP_NUMERO = "2290142085510";
+
+    // Menu mobile
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+
+    // Validation et envoi via WhatsApp
+    const formulaire = document.getElementById("formContact");
+
+    function marquer(id, invalide) {
+      document.getElementById(id).classList.toggle("invalid", invalide);
+    }
+
+    formulaire.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const telephone = document.getElementById("telephone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const objet = document.getElementById("objet").value;
+      const message = document.getElementById("message").value.trim();
+
+      const chiffres = telephone.replace(/\D/g, "");
+      const emailValide = email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      const controles = {
+        champNom: !nom,
+        champTel: chiffres.length < 8,
+        champEmail: !emailValide,
+        champObjet: !objet,
+        champMessage: !message
+      };
+
+      let valide = true;
+      Object.entries(controles).forEach(([id, erreur]) => {
+        marquer(id, erreur);
+        if (erreur) valide = false;
+      });
+
+      document.getElementById("formError").classList.toggle("visible", !valide);
+      if (!valide) return;
+
+      const texte = [
+        "Bonjour ROYAL DRIVE,",
+        "",
+        `Nom : ${nom}`,
+        `Téléphone : ${telephone}`,
+        email ? `Email : ${email}` : "",
+        `Objet : ${objet}`,
+        "",
+        message
+      ].filter(ligne => ligne !== "").join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+    });
+
+    // Effacer l'erreur dès que le champ est corrigé
+    formulaire.querySelectorAll("input, select, textarea").forEach(champ => {
+      champ.addEventListener("input", () => {
+        const bloc = champ.closest(".field");
+        if (bloc) bloc.classList.remove("invalid");
+      });
+    });
+  </script>
+
+</body>
+</html>

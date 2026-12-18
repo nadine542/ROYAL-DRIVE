@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location de véhicules | ROYAL DRIVE</title>
+  <meta name="description" content="Louez un véhicule chez ROYAL DRIVE : citadines, berlines, SUV et véhicules de luxe, avec ou sans chauffeur. Demande de location en ligne via WhatsApp.">
+  <style>
+    :root {
+      --noir: #080808;
+      --noir-2: #151515;
+      --gris: #A5A5A5;
+      --blanc: #FFFFFF;
+      --or: #C9A45C;
+      --vert: #25D366;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--noir); color: var(--blanc); line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(8, 8, 8, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.2);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; }
+    .logo span { color: var(--or); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.95rem; color: var(--gris); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+    .menu-toggle {
+      display: none; background: none; border: none;
+      color: var(--or); font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* ---------- BOUTONS ---------- */
+    .btn {
+      display: inline-block; padding: 12px 24px;
+      border: 1px solid var(--or); background: var(--or); color: var(--noir);
+      font-weight: 600; letter-spacing: 1px; font-size: 0.85rem;
+      cursor: pointer; text-align: center; font-family: inherit;
+      transition: all var(--transition);
+    }
+    .btn:hover { background: transparent; color: var(--or); }
+    .btn-outline { background: transparent; color: var(--or); }
+    .btn-outline:hover { background: var(--or); color: var(--noir); }
+    .btn-whatsapp { background: var(--vert); border-color: var(--vert); color: var(--blanc); }
+    .btn-whatsapp:hover { background: transparent; color: var(--vert); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ---------- HERO ---------- */
+    .page-hero {
+      padding: 150px 0 70px; text-align: center;
+      background:
+        linear-gradient(180deg, rgba(8,8,8,0.6) 0%, rgba(8,8,8,1) 100%),
+        url("https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+    .eyebrow {
+      color: var(--or); letter-spacing: 3px;
+      text-transform: uppercase; font-size: 0.8rem; margin-bottom: 10px;
+    }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 14px; }
+    .page-hero p { color: var(--gris); max-width: 620px; margin: 0 auto; }
+
+    /* ---------- FILTRES ---------- */
+    .filters {
+      position: sticky; top: 72px; z-index: 50;
+      background: var(--noir-2);
+      border-top: 1px solid rgba(201,164,92,0.2);
+      border-bottom: 1px solid rgba(201,164,92,0.2);
+      padding: 20px 0;
+    }
+    .filters-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 14px; }
+    .filters label {
+      display: block; font-size: 0.7rem; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--gris); margin-bottom: 6px;
+    }
+    .filters input, .filters select, .form input, .form select, .form textarea {
+      width: 100%; padding: 11px 12px;
+      background: var(--noir); color: var(--blanc);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.9rem; font-family: inherit;
+    }
+    .filters input:focus, .filters select:focus,
+    .form input:focus, .form select:focus, .form textarea:focus {
+      outline: none; border-color: var(--or);
+    }
+    .filters select option, .form select option { background: var(--noir); }
+    .category-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .tab {
+      padding: 8px 16px; font-size: 0.8rem; letter-spacing: 1px;
+      background: transparent; color: var(--gris);
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer; font-family: inherit; transition: all var(--transition);
+    }
+    .tab:hover { color: var(--or); border-color: var(--or); }
+    .tab.active { background: var(--or); color: var(--noir); border-color: var(--or); }
+
+    /* ---------- LISTE ---------- */
+    .results { padding: 60px 0 90px; }
+    .results-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 30px;
+      color: var(--gris); font-size: 0.9rem;
+    }
+    .results-bar strong { color: var(--or); }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;
+    }
+    .car-card {
+      background: var(--noir-2); border: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition);
+      animation: fadeIn 0.5s ease both;
+    }
+    .car-card:hover { transform: translateY(-6px); border-color: var(--or); }
+    .car-card.selected { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+    .car-img { position: relative; }
+    .car-img img { width: 100%; height: 220px; object-fit: cover; }
+    .badge {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+      background: var(--or); color: var(--noir); padding: 4px 10px; font-weight: 600;
+    }
+    .car-info { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .car-info h3 { font-size: 1.2rem; margin-bottom: 4px; }
+    .car-cat { font-size: 0.75rem; color: var(--or); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+    .specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
+      font-size: 0.85rem; color: var(--gris);
+      margin-bottom: 18px; padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .specs strong { color: var(--blanc); font-weight: 500; }
+    .tarif { color: var(--or); font-size: 1.25rem; font-weight: 700; margin-top: auto; }
+    .tarif small { color: var(--gris); font-size: 0.75rem; font-weight: 400; }
+    .dispo { font-size: 0.8rem; color: var(--gris); margin: 6px 0 18px; }
+    .dispo::before {
+      content: ""; display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; margin-right: 6px; background: var(--vert);
+    }
+    .dispo.sur-demande::before { background: var(--or); }
+    .car-actions { display: flex; gap: 10px; }
+    .car-actions .btn { flex: 1; padding: 10px 8px; font-size: 0.75rem; }
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 60px 20px;
+      color: var(--gris); border: 1px dashed rgba(201,164,92,0.3);
+    }
+    .empty h3 { color: var(--or); margin-bottom: 10px; }
+    .empty button {
+      margin-top: 18px; background: none; border: none; color: var(--or);
+      text-decoration: underline; cursor: pointer; font-family: inherit; font-size: 0.95rem;
+    }
+
+    /* ---------- FORMULAIRE DE LOCATION ---------- */
+    .form-section {
+      background: var(--noir-2);
+      border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 80px 0;
+      display: none;
+    }
+    .form-section.visible { display: block; animation: fadeIn 0.5s ease both; }
+    .form-header { text-align: center; margin-bottom: 50px; }
+    .form-header h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 10px; }
+    .form-header p { color: var(--gris); max-width: 640px; margin: 0 auto; }
+    .form-vehicule {
+      display: flex; align-items: center; gap: 20px;
+      background: var(--noir); border: 1px solid rgba(201,164,92,0.3);
+      padding: 16px; margin: 0 auto 40px; max-width: 760px;
+    }
+    .form-vehicule img { width: 130px; height: 85px; object-fit: cover; }
+    .form-vehicule h3 { font-size: 1.1rem; }
+    .form-vehicule p { color: var(--gris); font-size: 0.85rem; }
+    .form-vehicule .close {
+      margin-left: auto; background: none; border: none; color: var(--gris);
+      font-size: 1.4rem; cursor: pointer;
+    }
+    .form-vehicule .close:hover { color: var(--or); }
+
+    .form { max-width: 760px; margin: 0 auto; }
+    .fieldset {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 28px; margin-bottom: 26px; background: var(--noir);
+    }
+    .fieldset legend {
+      padding: 0 10px; color: var(--or); letter-spacing: 1px;
+      text-transform: uppercase; font-size: 0.8rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block; font-size: 0.75rem; letter-spacing: 0.5px;
+      color: var(--gris); margin-bottom: 6px;
+    }
+    .field label .req { color: var(--or); }
+    .field .erreur { color: #E57373; font-size: 0.78rem; margin-top: 4px; display: none; }
+    .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #E57373; }
+    .field.invalid .erreur { display: block; }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .radio-group { display: flex; gap: 22px; padding-top: 6px; }
+    .radio-group label {
+      display: flex; align-items: center; gap: 8px; cursor: pointer;
+      color: var(--blanc); margin: 0; font-size: 0.9rem;
+    }
+    .radio-group input { accent-color: var(--or); width: auto; }
+
+    .duree-box {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      background: rgba(201,164,92,0.08); border: 1px solid rgba(201,164,92,0.3);
+      padding: 16px 20px; margin-bottom: 22px;
+    }
+    .duree-box span { color: var(--gris); font-size: 0.9rem; }
+    .duree-box strong { color: var(--or); font-size: 1.1rem; }
+
+    .form-note {
+      font-size: 0.82rem; color: var(--gris); margin: 16px 0 24px;
+      padding-left: 14px; border-left: 2px solid var(--or);
+    }
+    .form-actions { text-align: center; }
+    .form-actions .btn { min-width: 280px; padding: 15px 30px; }
+    .form-error {
+      display: none; color: #E57373; text-align: center; margin-bottom: 18px;
+    }
+    .form-error.visible { display: block; }
+
+    .confirmation {
+      display: none; text-align: center; padding: 30px;
+      border: 1px solid var(--or); margin-top: 26px;
+    }
+    .confirmation.visible { display: block; }
+    .confirmation h3 { color: var(--or); margin-bottom: 10px; }
+    .confirmation p { color: var(--gris); font-size: 0.92rem; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #050505; border-top: 1px solid rgba(201,164,92,0.2);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px; margin-bottom: 36px;
+    }
+    .footer-grid h4 { color: var(--or); margin-bottom: 14px; letter-spacing: 1px; }
+    .footer-grid p, .footer-grid li {
+      color: var(--gris); font-size: 0.92rem; margin-bottom: 8px; list-style: none;
+    }
+    .footer-grid a:hover { color: var(--or); }
+    .footer-bottom {
+      text-align: center; color: var(--gris); font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px;
+    }
+    .whatsapp-float {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--vert);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      z-index: 99; transition: transform var(--transition);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .filters-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: center; gap: 0;
+        background: var(--noir); padding: 20px 0;
+        transform: translateY(-120%); transition: transform var(--transition);
+        border-bottom: 1px solid rgba(201,164,92,0.2);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links li { padding: 14px 0; width: 100%; text-align: center; }
+      .filters { position: static; }
+      .page-hero { padding: 120px 0 50px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .form-vehicule { flex-direction: column; text-align: center; }
+      .form-vehicule .close { margin-left: 0; }
+    }
+    @media (max-width: 480px) {
+      .filters-grid { grid-template-columns: 1fr; }
+      .car-actions { flex-direction: column; }
+      .form-actions .btn { min-width: 100%; }
+      .fieldset { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav class="container navbar">
+      <a href="index.html" class="logo">ROYAL<span>DRIVE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="vente.html">Vente</a></li>
+        <li><a href="location.html" class="active">Location</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Location de véhicules</p>
+      <h1>Louez le véhicule qu'il vous faut</h1>
+      <p>À la journée ou pour plusieurs jours, avec ou sans chauffeur. Les tarifs sont indicatifs et confirmés par l'agence.</p>
+    </div>
+  </section>
+
+  <!-- ==================== FILTRES ==================== -->
+  <section class="filters">
+    <div class="container">
+      <div class="filters-grid">
+        <div>
+          <label for="search">Recherche</label>
+          <input type="search" id="search" placeholder="Marque ou modèle (ex. BMW)">
+        </div>
+        <div>
+          <label for="placesFilter">Nombre de places</label>
+          <select id="placesFilter">
+            <option value="all">Toutes</option>
+            <option value="4">4 places et plus</option>
+            <option value="5">5 places et plus</option>
+          </select>
+        </div>
+        <div>
+          <label for="dispoFilter">Disponibilité</label>
+          <select id="dispoFilter">
+            <option value="all">Toutes</option>
+            <option value="Disponible">Disponible</option>
+            <option value="Sur demande">Sur demande</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortFilter">Trier par</label>
+          <select id="sortFilter">
+            <option value="price-asc">Tarif croissant</option>
+            <option value="price-desc">Tarif décroissant</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab active" data-cat="all">Tous</button>
+        <button class="tab" data-cat="citadine">Économiques &amp; citadines</button>
+        <button class="tab" data-cat="berline">Berlines</button>
+        <button class="tab" data-cat="suv">SUV &amp; 4x4</button>
+        <button class="tab" data-cat="luxe">Véhicules de luxe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LISTE ==================== -->
+  <section class="results">
+    <div class="container">
+      <div class="results-bar">
+        <p><strong id="count">0</strong> véhicule(s) disponible(s) à la location</p>
+        <p>Tarifs journaliers indicatifs.</p>
+      </div>
+      <div class="cards-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FORMULAIRE DE DEMANDE DE LOCATION ==================== -->
+  <section class="form-section" id="formulaire">
+    <div class="container">
+      <div class="form-header">
+        <p class="eyebrow">Demande de location</p>
+        <h2>Votre demande de location</h2>
+        <p>Remplissez le formulaire, puis envoyez votre demande à l'agence sur WhatsApp. Votre demande n'est pas une réservation confirmée : l'agence vous confirmera la disponibilité, le tarif définitif et les conditions.</p>
+      </div>
+
+      <div class="form-vehicule" id="formVehicule">
+        <img id="fvImage" src="" alt="">
+        <div>
+          <h3 id="fvNom"></h3>
+          <p id="fvDetails"></p>
+        </div>
+        <button class="close" id="fermerFormulaire" aria-label="Fermer le formulaire">&times;</button>
+      </div>
+
+      <form class="form" id="formLocation" novalidate>
+
+        <!-- Informations personnelles -->
+        <fieldset class="fieldset">
+          <legend>Informations personnelles</legend>
+          <div class="grid-2">
+            <div class="field" id="champNom">
+              <label for="nom">Nom <span class="req">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="family-name">
+              <div class="erreur">Veuillez saisir votre nom.</div>
+            </div>
+            <div class="field" id="champPrenom">
+              <label for="prenom">Prénom <span class="req">*</span></label>
+              <input type="text" id="prenom" name="prenom" autocomplete="given-name">
+              <div class="erreur">Veuillez saisir votre prénom.</div>
+            </div>
+            <div class="field" id="champTel">
+              <label for="telephone">Numéro de téléphone <span class="req">*</span></label>
+              <input type="tel" id="telephone" name="telephone" placeholder="+229 00 00 00 00" autocomplete="tel">
+              <div class="erreur">Veuillez saisir un numéro valide (8 chiffres minimum).</div>
+            </div>
+            <div class="field" id="champVille">
+              <label for="ville">Ville ou adresse <span class="req">*</span></label>
+              <input type="text" id="ville" name="ville" autocomplete="address-level2">
+              <div class="erreur">Veuillez indiquer votre ville ou votre adresse.</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Informations sur la location -->
+        <fieldset class="fieldset">
+          <legend>Informations sur la location</legend>
+
+          <div class="field" id="champVehicule">
+            <label for="vehicule">Véhicule sélectionné <span class="req">*</span></label>
+            <select id="vehicule" name="vehicule"></select>
+            <div class="erreur">Veuillez choisir un véhicule.</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field" id="champDatePrise">
+              <label for="datePrise">Date de prise du véhicule <span class="req">*</span></label>
+              <input type="date" id="datePrise" name="datePrise">
+              <div class="erreur">Veuillez choisir une date de prise.</div>
+            </div>
+            <div class="field" id="champHeurePrise">
+              <label for="heurePrise">Heure de prise <span class="req">*</span></label>
+              <input type="time" id="heurePrise" name="heurePrise">
+              <div class="erreur">Veuillez choisir une heure de prise.</div>
+            </div>
+            <div class="field" id="champDateRestit">
+              <label for="dateRestit">Date de restitution <span class="req">*</span></label>
+              <input type="date" id="dateRestit" name="dateRestit">
+              <div class="erreur">Veuillez choisir une date de restitution.</div>
+            </div>
+            <div class="field" id="champHeureRestit">
+              <label for="heureRestit">Heure de restitution <span class="req">*</span></label>
+              <input type="time" id="heureRestit" name="heureRestit">
+              <div class="erreur">Veuillez choisir une heure de restitution.</div>
+            </div>
+          </div>
+
+          <div class="duree-box" id="dureeBox">
+            <span>Durée de location calculée</span>
+            <strong id="dureeTexte">À définir</strong>
+          </div>
+
+          <div class="grid-2">
+            <div class="field" id="champLieuPrise">
+              <label for="lieuPrise">Lieu de prise en charge <span class="req">*</span></label>
+              <input type="text" id="lieuPrise" name="lieuPrise" placeholder="Agence ou adresse">
+              <div class="erreur">Veuillez indiquer le lieu de prise en charge.</div>
+            </div>
+            <div class="field" id="champLieuRestit">
+              <label for="lieuRestit">Lieu de restitution <span class="req">*</span></label>
+              <input type="text" id="lieuRestit" name="lieuRestit" placeholder="Agence ou adresse">
+              <div class="erreur">Veuillez indiquer le lieu de restitution.</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Informations complémentaires -->
+        <fieldset class="fieldset">
+          <legend>Informations complémentaires</legend>
+          <div class="grid-2">
+            <div class="field" id="champPassagers">
+              <label for="passagers">Nombre de passagers <span class="req">*</span></label>
+              <input type="number" id="passagers" name="passagers" min="1" max="9" value="1">
+              <div class="erreur">Le nombre de passagers ne peut pas dépasser le nombre de places du véhicule.</div>
+            </div>
+            <div class="field">
+              <label>Besoin d'un chauffeur ?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="chauffeur" value="oui"> Oui</label>
+                <label><input type="radio" name="chauffeur" value="non" checked> Non</label>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-top: 14px;">
+            <label for="message">Message complémentaire</label>
+            <textarea id="message" name="message" placeholder="Précisez vos besoins si nécessaire"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="form-error" id="formError">Merci de corriger les champs signalés avant d'envoyer votre demande.</div>
+
+        <p class="form-note">
+          Un message WhatsApp contenant vos informations sera préparé. Vous serez redirigé vers WhatsApp pour l'envoyer à l'agence.
+        </p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-whatsapp">Envoyer ma demande sur WhatsApp</button>
+        </div>
+
+        <div class="confirmation" id="confirmation">
+          <h3>Votre demande est prête</h3>
+          <p>Vérifiez l'envoi sur WhatsApp. L'agence vous contactera pour confirmer la disponibilité et le tarif définitif.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ROYAL DRIVE</h4>
+          <p>Prestige, confort et excellence.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="vente.html">Vente</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Téléphone : +229 01 42 08 55 10</p>
+          <p>Adresse: Cotonou</p>
+          <p>WhatsApp : <a href="https://wa.me/2290142085510" target="_blank" rel="noopener">+229 01 42 08 55 10</a></p>
+        </div>
+        <div>
+          <h4>Suivez-nous</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 ROYAL DRIVE. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2290142085510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">&#128172;</a>
+
+  <script>
+    /* ==========================================================
+       BASE DE DONNÉES DES VÉHICULES EN LOCATION (intégrée au code)
+       categorie : "citadine" | "berline" | "suv" | "luxe"
+       dispo     : "Disponible" | "Sur demande"
+       tarifJour : tarif indicatif en FCFA par jour
+       ========================================================== */
+    const vehicules = [
+      {
+        id: 1, marque: "Kia", modele: "Picanto", places: 4, tarifJour: 25000,
+        carburant: "Essence", transmission: "Manuelle", dispo: "Disponible", categorie: "citadine",
+        image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80",
+        alt: "Citadine Kia Picanto"
+      },
+      {
+        id: 2, marque: "Volkswagen", modele: "Polo", places: 5, tarifJour: 30000,
+        carburant: "Essence", transmission: "Manuelle", dispo: "Disponible", categorie: "citadine",
+        image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80",
+        alt: "Compacte Volkswagen"
+      },
+      {
+        id: 3, marque: "Toyota", modele: "Corolla", places: 5, tarifJour: 55000,
+        carburant: "Hybride", transmission: "Automatique", dispo: "Disponible", categorie: "berline",
+        image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=800&q=80",
+        alt: "Berline Toyota Corolla"
+      },
+      {
+        id: 4, marque: "BMW", modele: "Série 5", places: 5, tarifJour: 85000,
+        carburant: "Diesel", transmission: "Automatique", dispo: "Disponible", categorie: "berline",
+        image: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=800&q=80",
+        alt: "Berline BMW Série 5 blanche"
+      },
+      {
+        id: 5, marque: "Toyota", modele: "RAV4", places: 5, tarifJour: 75000,
+        carburant: "Hybride", transmission: "Automatique", dispo: "Sur demande", categorie: "suv",
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+        alt: "SUV Toyota RAV4 noir"
+      },
+      {
+        id: 6, marque: "Range Rover", modele: "Velar", places: 5, tarifJour: 150000,
+        carburant: "Diesel", transmission: "Automatique", dispo: "Sur demande", categorie: "luxe",
+        image: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80",
+        alt: "SUV de luxe noir Range Rover"
+      }
+    ];
+
+    const LIBELLES_CAT = {
+      citadine: "Économique & citadine",
+      berline: "Berline",
+      suv: "SUV & 4x4",
+      luxe: "Véhicule de luxe"
+    };
+
+    const WHATSAPP_NUMERO = "2290142085510";
+
+    const formatPrix = (n) => n.toLocaleString("fr-FR") + " FCFA";
+    const titreVehicule = (v) => v.marque + " " + v.modele;
+    const trouverVehicule = (id) => vehicules.find(v => v.id === Number(id));
+    const lienWhatsApp = (texte) =>
+      "https://wa.me/0142085510" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texte);
+
+    /* ==========================================================
+       FILTRES ET AFFICHAGE
+       ========================================================== */
+    const etat = {
+      recherche: "", categorie: "all", places: "all", dispo: "all", tri: "price-asc"
+    };
+    let vehiculeChoisi = null;
+
+    function filtrer() {
+      const terme = etat.recherche.trim().toLowerCase();
+      const placesMin = etat.places === "all" ? 0 : Number(etat.places);
+
+      const resultat = vehicules.filter(v =>
+        (terme === "" || titreVehicule(v).toLowerCase().includes(terme)) &&
+        (etat.categorie === "all" || v.categorie === etat.categorie) &&
+        (v.places >= placesMin) &&
+        (etat.dispo === "all" || v.dispo === etat.dispo)
+      );
+
+      const tris = {
+        "price-asc":  (a, b) => a.tarifJour - b.tarifJour,
+        "price-desc": (a, b) => b.tarifJour - a.tarifJour
+      };
+      return resultat.sort(tris[etat.tri]);
+    }
+
+    function carte(v) {
+      const classeDispo = v.dispo === "Sur demande" ? "dispo sur-demande" : "dispo";
+      const selectionne = vehiculeChoisi === v.id ? " selected" : "";
+      return `
+        <article class="car-card${selectionne}">
+          <div class="car-img">
+            <img src="${v.image}" alt="${v.alt}" loading="lazy">
+            <span class="badge">Location</span>
+          </div>
+          <div class="car-info">
+            <h3>${titreVehicule(v)}</h3>
+            <p class="car-cat">${LIBELLES_CAT[v.categorie]}</p>
+            <div class="specs">
+              <span>Places : <strong>${v.places}</strong></span>
+              <span>Transmission : <strong>${v.transmission}</strong></span>
+              <span>Carburant : <strong>${v.carburant}</strong></span>
+            </div>
+            <p class="tarif">${formatPrix(v.tarifJour)} <small>/ jour (indicatif)</small></p>
+            <p class="${classeDispo}">Disponibilité : ${v.dispo}</p>
+            <div class="car-actions">
+              <button class="btn" data-louer="${v.id}">Louer ce véhicule</button>
+              <a href="detail.html?id=${v.id}" class="btn btn-outline">Voir les détails</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function afficher() {
+      const grille = document.getElementById("grid");
+      const resultats = filtrer();
+      document.getElementById("count").textContent = resultats.length;
+
+      if (resultats.length === 0) {
+        grille.innerHTML = `
+          <div class="empty">
+            <h3>Aucun véhicule ne correspond à votre recherche</h3>
+            <p>Modifiez les filtres ou contactez-nous pour une recherche personnalisée.</p>
+            <button id="reset">Réinitialiser les filtres</button>
+          </div>`;
+        document.getElementById("reset").addEventListener("click", reinitialiser);
+        return;
+      }
+
+      grille.innerHTML = resultats.map(carte).join("");
+      grille.querySelectorAll("[data-louer]").forEach(bouton => {
+        bouton.addEventListener("click", () => ouvrirFormulaire(bouton.dataset.louer));
+      });
+    }
+
+    function reinitialiser() {
+      etat.recherche = ""; etat.categorie = "all"; etat.places = "all";
+      etat.dispo = "all"; etat.tri = "price-asc";
+      document.getElementById("search").value = "";
+      document.getElementById("placesFilter").value = "all";
+      document.getElementById("dispoFilter").value = "all";
+      document.getElementById("sortFilter").value = "price-asc";
+      document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+      document.querySelector('#categoryTabs .tab[data-cat="all"]').classList.add("active");
+      afficher();
+    }
+
+    document.getElementById("search").addEventListener("input", e => { etat.recherche = e.target.value; afficher(); });
+    document.getElementById("placesFilter").addEventListener("change", e => { etat.places = e.target.value; afficher(); });
+    document.getElementById("dispoFilter").addEventListener("change", e => { etat.dispo = e.target.value; afficher(); });
+    document.getElementById("sortFilter").addEventListener("change", e => { etat.tri = e.target.value; afficher(); });
+    document.querySelectorAll("#categoryTabs .tab").forEach(bouton => {
+      bouton.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+        bouton.classList.add("active");
+        etat.categorie = bouton.dataset.cat;
+        afficher();
+      });
+    });
+
+    /* ==========================================================
+       FORMULAIRE DE LOCATION
+       ========================================================== */
+    const formSection = document.getElementById("formulaire");
+    const formulaire = document.getElementById("formLocation");
+    const selectVehicule = document.getElementById("vehicule");
+    const dateAujourdhui = new Date().toISOString().slice(0, 10);
+
+    // Remplir la liste des véhicules
+    selectVehicule.innerHTML = `<option value="">Choisir un véhicule</option>` +
+      vehicules.map(v => `<option value="${v.id}">${titreVehicule(v)} (${formatPrix(v.tarifJour)} / jour)</option>`).join("");
+
+    // Interdire les dates passées
+    document.getElementById("datePrise").min = dateAujourdhui;
+    document.getElementById("dateRestit").min = dateAujourdhui;
+
+    function ouvrirFormulaire(id) {
+      const v = trouverVehicule(id);
+      if (!v) return;
+      vehiculeChoisi = v.id;
+
+      selectVehicule.value = v.id;
+      document.getElementById("passagers").max = v.places;
+      document.getElementById("fvImage").src = v.image;
+      document.getElementById("fvImage").alt = v.alt;
+      document.getElementById("fvNom").textContent = titreVehicule(v);
+      document.getElementById("fvDetails").textContent =
+        `${v.places} places · ${v.transmission} · ${v.carburant} · ${formatPrix(v.tarifJour)} / jour (indicatif)`;
+
+      formSection.classList.add("visible");
+      afficher(); // met à jour la carte sélectionnée
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("fermerFormulaire").addEventListener("click", () => {
+      formSection.classList.remove("visible");
+      vehiculeChoisi = null;
+      afficher();
+    });
+
+    selectVehicule.addEventListener("change", () => {
+      const v = trouverVehicule(selectVehicule.value);
+      if (v) ouvrirFormulaire(v.id);
+    });
+
+    // Calcul automatique de la durée
+    function dateHeure(dateId, heureId) {
+      const d = document.getElementById(dateId).value;
+      const h = document.getElementById(heureId).value;
+      if (!d || !h) return null;
+      return new Date(`${d}T${h}`);
+    }
+
+    function calculerDuree() {
+      const debut = dateHeure("datePrise", "heurePrise");
+      const fin = dateHeure("dateRestit", "heureRestit");
+      const texte = document.getElementById("dureeTexte");
+
+      // La date de restitution ne peut pas être antérieure à la prise
+      document.getElementById("dateRestit").min = document.getElementById("datePrise").value || dateAujourdhui;
+
+      if (!debut || !fin) { texte.textContent = "À définir"; return null; }
+      if (fin <= debut) { texte.textContent = "Durée invalide"; return null; }
+
+      const ms = fin - debut;
+      const jours = Math.floor(ms / 86400000);
+      const heures = Math.floor((ms % 86400000) / 3600000);
+      const minutes = Math.round((ms % 3600000) / 60000);
+
+      let libelle = "";
+      if (jours > 0) libelle += `${jours} jour${jours > 1 ? "s" : ""}`;
+      if (heures > 0) libelle += (libelle ? " et " : "") + `${heures} heure${heures > 1 ? "s" : ""}`;
+      if (jours === 0 && heures === 0) libelle = `${minutes} minute${minutes > 1 ? "s" : ""}`;
+
+      texte.textContent = libelle;
+      return { jours, heures, minutes, libelle };
+    }
+
+    ["datePrise", "heurePrise", "dateRestit", "heureRestit"].forEach(id => {
+      document.getElementById(id).addEventListener("change", calculerDuree);
+    });
+
+    // Validation
+    function marquerErreur(champId, invalide) {
+      document.getElementById(champId).classList.toggle("invalid", invalide);
+    }
+
+    function valider() {
+      const valeurs = {
+        nom: document.getElementById("nom").value.trim(),
+        prenom: document.getElementById("prenom").value.trim(),
+        telephone: document.getElementById("telephone").value.trim(),
+        ville: document.getElementById("ville").value.trim(),
+        vehicule: selectVehicule.value,
+        datePrise: document.getElementById("datePrise").value,
+        heurePrise: document.getElementById("heurePrise").value,
+        dateRestit: document.getElementById("dateRestit").value,
+        heureRestit: document.getElementById("heureRestit").value,
+        lieuPrise: document.getElementById("lieuPrise").value.trim(),
+        lieuRestit: document.getElementById("lieuRestit").value.trim(),
+        passagers: Number(document.getElementById("passagers").value)
+      };
+
+      const v = trouverVehicule(valeurs.vehicule);
+      const chiffres = valeurs.telephone.replace(/\D/g, "");
+
+      const controles = {
+        champNom: !valeurs.nom,
+        champPrenom: !valeurs.prenom,
+        champTel: chiffres.length < 8,
+        champVille: !valeurs.ville,
+        champVehicule: !v,
+        champDatePrise: !valeurs.datePrise,
+        champHeurePrise: !valeurs.heurePrise,
+        champDateRestit: !valeurs.dateRestit,
+        champHeureRestit: !valeurs.heureRestit,
+        champLieuPrise: !valeurs.lieuPrise,
+        champLieuRestit: !valeurs.lieuRestit,
+        champPassagers: !valeurs.passagers || valeurs.passagers < 1 || (v && valeurs.passagers > v.places)
+      };
+
+      // Cohérence des dates
+      const debut = dateHeure("datePrise", "heurePrise");
+      const fin = dateHeure("dateRestit", "heureRestit");
+      if (debut && fin && fin <= debut) {
+        controles.champDateRestit = true;
+        controles.champHeureRestit = true;
+        document.querySelector("#champDateRestit .erreur").textContent =
+          "La restitution doit être postérieure à la prise du véhicule.";
+      } else {
+        document.querySelector("#champDateRestit .erreur").textContent = "Veuillez choisir une date de restitution.";
+      }
+
+      let valide = true;
+      Object.entries(controles).forEach(([id, erreur]) => {
+        marquerErreur(id, erreur);
+        if (erreur) valide = false;
+      });
+
+      document.getElementById("formError").classList.toggle("visible", !valide);
+      return valide ? { valeurs, v } : null;
+    }
+
+    function construireMessage(valeurs, v) {
+      const duree = calculerDuree();
+      const chauffeur = formulaire.chauffeur.value === "oui" ? "Oui" : "Non";
+      const message = document.getElementById("message").value.trim();
+
+      return [
+        "Bonjour ROYAL DRIVE, je souhaite faire une demande de location.",
+        "",
+        "*Informations personnelles*",
+        `Nom : ${valeurs.nom}`,
+        `Prénom : ${valeurs.prenom}`,
+        `Téléphone : ${valeurs.telephone}`,
+        `Ville / adresse : ${valeurs.ville}`,
+        "",
+        "*Informations sur la location*",
+        `Véhicule : ${titreVehicule(v)} (${formatPrix(v.tarifJour)} / jour, indicatif)`,
+        `Prise du véhicule : ${valeurs.datePrise} à ${valeurs.heurePrise}`,
+        `Restitution : ${valeurs.dateRestit} à ${valeurs.heureRestit}`,
+        `Durée : ${duree ? duree.libelle : "non calculée"}`,
+        `Lieu de prise en charge : ${valeurs.lieuPrise}`,
+        `Lieu de restitution : ${valeurs.lieuRestit}`,
+        "",
+        "*Informations complémentaires*",
+        `Nombre de passagers : ${valeurs.passagers}`,
+        `Chauffeur souhaité : ${chauffeur}`,
+        message ? `Message : ${message}` : "",
+        "",
+        "Merci de me confirmer la disponibilité, le tarif définitif et les conditions de location."
+      ].filter(ligne => ligne !== undefined).join("\n");
+    }
+
+    formulaire.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const resultat = valider();
+      if (!resultat) {
+        document.getElementById("formError").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const texte = construireMessage(resultat.valeurs, resultat.v);
+      window.open(lienWhatsApp(texte), "_blank", "noopener");
+      document.getElementById("confirmation").classList.add("visible");
+    });
+
+    // Effacer l'erreur d'un champ dès qu'il est corrigé
+    formulaire.querySelectorAll("input, select, textarea").forEach(champ => {
+      champ.addEventListener("input", () => {
+        const bloc = champ.closest(".field");
+        if (bloc) bloc.classList.remove("invalid");
+      });
+    });
+
+    // Menu mobile
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+
+    // Premier affichage + ouverture directe si ?vehicule=ID (liens de l'accueil)
+    afficher();
+    const parametres = new URLSearchParams(window.location.search);
+    if (parametres.get("vehicule") && trouverVehicule(parametres.get("vehicule"))) {
+      ouvrirFormulaire(parametres.get("vehicule"));
+    }
+  </script>
+
+</body>
+</html>
